@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baex PC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <a class="nav-link" onclick="showPage('home')">Главная</a>
+            <a class="nav-link" onclick="scrollToDevices()">Устройства</a>
+        </div>
+        <div class="logo">Baex <span>PC</span></div>
+        <div class="nav-right">
+            <a class="nav-link" onclick="showPage('config')">Конфигуратор</a>
+            <a class="nav-link" onclick="showPage('cart')">Корзина</a>
+            <a class="nav-link" onclick="showPage('admin')">Админ панель</a>
+        </div>
+    </nav>
+
+    <!-- Главная страница -->
+    <div id="home-page" class="page active">
+        <section class="section-title" id="devices-section">Устройства</section>
+        <div class="devices-carousel">
+            <span class="carousel-btn" onclick="scrollCarousel(-1)">«</span>
+            <div class="device-card"></div>
+            <div class="device-card"></div>
+            <div class="device-card"></div>
+            <div class="device-card"></div>
+            <div class="device-card"></div>
+            <span class="carousel-btn" onclick="scrollCarousel(1)">»</span>
+        </div>
+        
+        <div class="section-title">Конфигуратор ПК</div>
+        <div class="configurator-placeholder"></div>
+        
+        <footer class="footer"></footer>
+    </div>
+
+    <!-- Конфигуратор -->
+    <div id="config-page" class="page">
+        <div class="config-wrapper">
+            <div class="config-header">Конфигуратор</div>
+            <div class="config-body">
+                <div class="config-sidebar">
+                    <div class="sidebar-item active" onclick="selectComponent(this)">Процессор</div>
+                    <div class="sidebar-item" onclick="selectComponent(this)">Материнская плата</div>
+                    <div class="sidebar-item" onclick="selectComponent(this)">Охлаждение</div>
+                    <div class="sidebar-item" onclick="selectComponent(this)">Оперативная память</div>
+                    <div class="sidebar-item" onclick="selectComponent(this)">Видеокарта</div>
+                    <div class="sidebar-item" onclick="selectComponent(this)">SSD накопитель</div>
+                    <div class="sidebar-item" onclick="selectComponent(this)">Блок питания</div>
+                    <div class="sidebar-item" onclick="selectComponent(this)">Жёсткий диск</div>
+                    <div class="sidebar-item" onclick="selectComponent(this)">Корпус</div>
+                    <div class="sidebar-item" onclick="selectComponent(this)">Периферия</div>
+                </div>
+                <div class="config-content">
+                    <h2 id="component-title">Выберите процессор</h2>
+                    <div id="component-list" class="component-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Корзина -->
+    <div id="cart-page" class="page">
+        <div class="cart-title">Корзина</div>
+        <div class="cart-list">
+            <div class="cart-item">
+                <div class="cart-img"></div>
+                <div>
+                    <h3>Товар 1</h3>
+                    <p>Цена: 10 000 ₽</p>
+                </div>
+                <button class="buy-btn">Покупка</button>
+            </div>
+            <div class="cart-item">
+                <div class="cart-img"></div>
+                <div>
+                    <h3>Товар 2</h3>
+                    <p>Цена: 25 000 ₽</p>
+                </div>
+                <button class="buy-btn">Покупка</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Админ панель (бывший раздел "Устройства") -->
+    <div id="admin-page" class="page">
+        <div class="products-header">
+            <button class="btn" onclick="toggleAddRow()">Добавить товар</button>
+            <div>
+                <button class="btn" id="edit-btn" disabled>Редактировать</button>
+                <button class="btn" id="delete-btn" disabled>Удалить товар</button>
+            </div>
+        </div>
+        <table class="products-table">
+            <thead>
+                <tr>
+                    <th style="width: 40px;"><input type="checkbox" id="select-all"></th>
+                    <th>ID</th>
+                    <th>Имя</th>
+                    <th>Количество</th>
+                    <th>Цена</th>
+                    <th>Характеристики</th>
+                </tr>
+            </thead>
+            <tbody id="products-table-body">
+                <tr>
+                    <td><input type="checkbox" class="item-cb"></td>
+                    <td>1</td>
+                    <td>Процессор Intel core i5 12400f</td>
+                    <td>20</td>
+                    <td>13 199 руб</td>
+                    <td class="specs">Сокет: LGA 1700<br>Количество ядер: 6<br>Частота: 2.5 - 4.4 ГГц</td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="item-cb"></td>
+                    <td>2</td>
+                    <td>Процессор Amd Ryzen 5 3600</td>
+                    <td>30</td>
+                    <td>6 999 руб</td>
+                    <td class="specs">Сокет: AM4<br>Количество ядер: 6<br>Частота: 3.6 - 4.2 ГГц</td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="item-cb"></td>
+                    <td>3</td>
+                    <td>Оперативная память Kingston FURY Beast</td>
+                    <td>10</td>
+                    <td>13 500 руб</td>
+                    <td class="specs">Тип: DDR4<br>Объем: 8 ГБ<br>Частота: 3200 МГц</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Форма добавления/редактирования -->
+    <div id="edit-page" class="page">
+        <h2 class="page-title">Добавление / Редактирование товара</h2>
+        <form id="product-form" class="edit-form">
+            <div class="form-group"><label>ID</label><input type="text" name="id" placeholder="ID"></div>
+            <div class="form-group"><label>Имя</label><input type="text" name="name" placeholder="Название товара"></div>
+            <div class="form-group"><label>Количество</label><input type="number" name="qty" placeholder="Количество"></div>
+            <div class="form-group"><label>Цена</label><input type="text" name="price" placeholder="Цена"></div>
+            <div class="form-group"><label>Характеристики</label><textarea name="specs" rows="4" placeholder="Характеристики"></textarea></div>
+            <div class="form-actions">
+                <button type="submit" class="btn">Сохранить</button>
+                <button type="button" class="btn" onclick="showPage('admin')">Отмена</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
